@@ -14,6 +14,17 @@
 
 ---
 
+## Visual Aesthetics & Playable Character Model Design
+
+- **Playable Character Art Direction**: All five playable characters (**Soldier**, **Medic**, **Mage**, **Mechanic**, **Martial Artist**) must be **young, beautiful women** clad in grounded, dark tactical cyberpunk attire that harmonizes with the rain-soaked neon-noir aesthetic.
+- **Canonical Reference Models (`examples/`)**: Character proportions, facial styling, hair, silhouette detail, and PBR material fidelity must closely resemble the existing reference `.glb` models in `examples/`:
+  - `examples/Soldier.glb`
+  - `examples/Mage.glb`
+  - `examples/MartialArtist.glb`
+- **Deriving Missing Class Models (Medic & Mechanic)**: There are **no pre-existing example models for the Medic or Mechanic**. During Phase 2, both models must be **derived in Blender (via Blender MCP) from `Soldier.glb`, `Mage.glb`, and `MartialArtist.glb`**—reusing their baseline female proportions, facial aesthetic, shader setup, and unified humanoid armature while customizing class-distinct gear (e.g., bio-tech harness/med-pack/visor for **Medic**; reinforced utility exo-rig/tool belt/drone pack for **Mechanic**).
+
+---
+
 ## Phase 0 — Repository, Cargo Workspace & Cross-Platform CI Foundation
 
 **Goal**: Establish the modular Rust/Bevy workspace, asset pipeline tooling, and automated multi-platform build verification before writing gameplay code.
@@ -48,7 +59,7 @@
    - Implement `.ron`-driven weapon definitions (starting with `RAVEN-9` assault rifle + tactical knife).
    - Add ballistic raycast/projectile firing, tracers, recoil/bloom, reload, fire-mode switching, 3-hit melee combo, heavy attack, parry, and shoot-to-melee cancel windows.
 3. **Blender MCP Vertical-Slice Assets (`blender/`, `assets/`)**:
-   - Model, rig (unified humanoid skeleton), and animate the protagonist (idle/aim, walk/aim, sprint, reload, melee combo, dodge) and `RAVEN-9` rifle via Blender MCP.
+   - Model, rig (unified humanoid skeleton), and animate the playable **Soldier** protagonist (matching the young female visual style and proportions of `examples/Soldier.glb`, with idle/aim, walk/aim, sprint, reload, melee combo, dodge animations) and `RAVEN-9` rifle via Blender MCP.
    - Model 1 modular wet-asphalt street block, original bilingual neon signs, street cover, and 1 seamlessly enterable storefront interior.
 4. **Cyberpunk Atmosphere & HUD (`hollow_ui`, `hollow_app`)**:
    - Implement dark night lighting, wet-asphalt low-roughness PBR reflections, volumetric/height fog, bloom, rain particles, and `bevy_kira_audio` synth + rain loop (with indoor low-pass muffling).
@@ -76,7 +87,9 @@
 2. **Implement All 5 Class Kits (`hollow_classes`, `hollow_combat`)**:
    - Build all 20 Active Abilities (4 per class) and 15 Passives (3 per class), including deployables (Mechanic turrets/drones), AoE fields (Medic nanite field, Mage gravity well), and Martial Artist deflect/dash-strike.
 3. **Class Visuals, Weapons & Animations (Blender MCP)**:
-   - Author class-distinct dark tactical armor variants, signature weapons (SMG, conduit/rail-pistol, shotgun/wrench, cyber-blades/tonfas), and ability cast animations on the shared humanoid rig.
+   - Align **Soldier**, **Mage**, and **Martial Artist** playable models with `examples/Soldier.glb`, `examples/Mage.glb`, and `examples/MartialArtist.glb` (all young, beautiful women on the shared humanoid rig, normalized for scale, orientation, LODs, and KTX2 textures).
+   - **Derive Medic & Mechanic models** (which have no pre-existing files in `examples/`) from `Soldier.glb`, `Mage.glb`, and `MartialArtist.glb` as stylistic/proportional templates, adding class-distinct bio-tech (**Medic**) and engineering/drone (**Mechanic**) tactical gear.
+   - Author signature weapons (SMG, conduit/rail-pistol, shotgun/wrench, cyber-blades/tonfas) and ability cast animations on the shared humanoid rig.
 4. **Skill Upgrade UI, Tests & Android Controls (`hollow_ui`, `hollow_app`)**:
    - Build the class selection screen and per-level ability upgrade UI.
    - Add `proptest` invariants verifying "+1 Ability Upgrade Point every level" across Levels 1–30 and headless integration tests for all 5 class kits.

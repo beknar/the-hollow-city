@@ -65,6 +65,8 @@ Every technology below is selected to guarantee **Rust-native performance**, **s
 ## 4. Character Classes & Per-Level Progression
 
 ### The 5 Playable Classes
+All five playable characters are **young, beautiful women** whose visual styling, proportions, and PBR fidelity match the canonical reference models in `examples/` (`examples/Soldier.glb`, `examples/Mage.glb`, `examples/MartialArtist.glb`). Because no reference models exist for **Medic** or **Mechanic**, those two character models are derived from the three existing example models with class-specific tactical/cyberpunk gear.
+
 All classes can equip firearms and melee weapons, with class-specific passive bonuses and 4 Active Abilities + 3 Core Passives:
 
 1. **Soldier** (*Tactical Frontline*)
@@ -148,6 +150,7 @@ The city is partitioned into a 2D spatial grid of streaming chunks (`64m x 64m` 
 ## 8. Visual Direction, HUD & Performance Budgets
 
 ### Visual & HUD Alignment (from Reference Media)
+- **Playable Character Aesthetic**: All 5 playable characters are young, beautiful women modeled in the style of `examples/Soldier.glb`, `examples/Mage.glb`, and `examples/MartialArtist.glb` (**Medic** and **Mechanic** derived from these references), wearing dark tactical cyberpunk outfits with subtle class-colored emissive accents.
 - **Lighting & Atmosphere**: Dark night skybox, directional moonlight + dense local neon point/area lights, wet-asphalt low-roughness PBR reflections, volumetric/height fog, and emissive bloom.
 - **HUD Layout**:
   - *Top-Left*: ECG pulse icon, numeric HP (`120/120`), white Health bar over cyan Shield bar.
