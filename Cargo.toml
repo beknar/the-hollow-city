@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/hollow_core",
+    "crates/hollow_combat",
+    "crates/hollow_classes",
+    "crates/hollow_world",
+    "crates/hollow_destruction",
+    "crates/hollow_ai",
+    "crates/hollow_quests",
+    "crates/hollow_ui",
+    "crates/hollow_app",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+bevy = { version = "0.20", default-features = false }
+serde = { version = "1", features = ["derive"] }
+ron = "0.8"
+proptest = "1"
+criterion = { version = "0.5", default-features = false }
+
+hollow_core = { path = "crates/hollow_core" }
+hollow_combat = { path = "crates/hollow_combat" }
+hollow_classes = { path = "crates/hollow_classes" }
+hollow_world = { path = "crates/hollow_world" }
+hollow_destruction = { path = "crates/hollow_destruction" }
+hollow_ai = { path = "crates/hollow_ai" }
+hollow_quests = { path = "crates/hollow_quests" }
+hollow_ui = { path = "crates/hollow_ui" }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

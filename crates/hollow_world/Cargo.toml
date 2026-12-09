@@ -1,0 +1,10 @@
+[package]
+name = "hollow_world"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["std"] }
+hollow_core = { workspace = true }
+serde = { workspace = true }

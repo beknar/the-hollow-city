@@ -1,0 +1,10 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+[watch]
+watch = ["crates", "assets", "index.html"]
+ignore = ["target", "dist", "blender"]
+
+[serve]
+port = 8080
