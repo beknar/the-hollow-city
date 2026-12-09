@@ -21,7 +21,7 @@ Derived directly from the project's concept media, the visual identity blends ne
 - **Setting & Lighting**: Perpetual twilight/nighttime urban canyons lined with towering, weathered skyscrapers. Heavy rainfall streaks through volumetric mist and street-level haze.
 - **Reflections & Palette**: Wet dark asphalt streets and puddles act as rough mirrors reflecting vibrant **magenta, hot pink, electric cyan, deep purple, and crimson** neon signage.
 - **Signage & Worldbuilding**: Dense vertical and horizontal illuminated billboards, holographic storefronts, and bilingual (e.g., Japanese/English-inspired) urban typography. *(Note: All in-world brands, logos, and signage must be original IP—never reuse third-party trademarks.)*
-- **Characters & Gear**: Grounded, dark tactical near-future attire—ribbed armored jackets, matte tactical harnesses, pouches, gloves, subtle emissive cybernetics, and realistic-futuristic modular firearms with rails and optics.
+- **Characters & Gear**: All playable characters are **young, beautiful women** styled after the canonical reference `.glb` models in `examples/` (`Soldier.glb`, `Mage.glb`, `MartialArtist.glb`; with **Medic** and **Mechanic** derived from these examples). Attire is grounded, dark tactical near-future gear—ribbed armored jackets, matte tactical harnesses, pouches, gloves, subtle emissive cybernetics, and realistic-futuristic modular firearms with rails and optics.
 
 ### Camera & Perspective
 - **Primary View**: Over-the-shoulder (OTS) third-person camera positioned behind and slightly off-center (defaulting left-side character framing, with shoulder-swap support).

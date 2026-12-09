@@ -54,6 +54,11 @@ Agents **must** ensure all code compiles and runs cleanly across all four target
 
 When using the **Blender MCP server** to model, rig, or animate assets:
 
+### Playable Character Aesthetic & Reference Models (`examples/`)
+- **Art Direction**: All five playable characters (**Soldier**, **Medic**, **Mage**, **Mechanic**, **Martial Artist**) must be **young, beautiful women**.
+- **Reference `.glb` Assets**: Inspect and match the style, body/facial proportions, hair, and PBR material quality of `examples/Soldier.glb`, `examples/Mage.glb`, and `examples/MartialArtist.glb`.
+- **Medic & Mechanic Derivation**: No example `.glb` files exist for **Medic** or **Mechanic**; agents must derive both models in Blender MCP from `Soldier.glb`, `Mage.glb`, and `MartialArtist.glb`, preserving visual cohesion and the shared humanoid rig while adding distinct bio-tech (**Medic**) and engineering/drone (**Mechanic**) gear.
+
 ### Geometry, Scale & Orientation
 - **Units**: Metric, `1 Blender Unit = 1 Meter`. Apply all transforms (`Ctrl+A` / `bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)`) before export.
 - **Origin & Orientation**: Place character/prop origins at the bottom-center ground contact point. Orient forward along `-Y` in Blender so glTF 2.0 exports cleanly to Bevy (`-Z` forward, `+Y` up).
