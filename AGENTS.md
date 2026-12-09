@@ -75,7 +75,7 @@ When using the **Blender MCP server** to model, rig, or animate assets:
 
 ---
 
-## 5. Build & Verification Commands
+## 5. Build, Test & Verification Commands
 
 Run these checks before marking any implementation task complete (adjust crate/package names once workspace is initialized):
 
@@ -84,15 +84,42 @@ Run these checks before marking any implementation task complete (adjust crate/p
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 
-# Unit & Integration Tests
+# Unit & Headless ECS Integration Tests (includes .ron schema validation)
 cargo test --workspace
 
-# Verify WebAssembly / WebGPU compilation
+# Verify WebAssembly / WebGPU compilation & WASM-specific tests
 cargo check --target wasm32-unknown-unknown -p hollow_app
+wasm-pack test --headless --chrome crates/hollow_core
 
 # Verify Android compilation (when Android NDK/targets are configured)
 cargo check --target aarch64-linux-android -p hollow_app
+
+# CPU Performance Microbenchmarks (Criterion)
+cargo bench --workspace
+
+# Accelerated Headless Soak Tests (long-running, gated behind --ignored)
+cargo test --workspace --release -- --ignored soak_
 ```
+
+### Testing & Verification Guardrails for Agents
+- **Headless-First Tests**: Write all gameplay integration tests using Bevy `MinimalPlugins` + `FixedUpdate` stepping so they execute deterministically without requiring a GPU or windowing system.
+- **Test Every New System**: Every new combat mechanic, class ability/upgrade branch, destructible tier, quest trigger, or Boss squad order must include at least one unit or headless integration test.
+- **Keep Default `cargo test` Fast**: Gate multi-minute soak tests (`soak_*`) with `#[ignore]` and place CPU benchmarks in `benches/` using `criterion` so PR checks remain fast while nightly/release pipelines run full benchmarks and soak suites.
+- **Assert Resource Bounds in Soak Tests**: Soak tests must assert bounded entity counts, debris ring-buffer caps, and zero orphaned physics colliders across repeated chunk streaming and Dungeon transition cycles.
+
+### Distributed Remote Linux Test Cluster
+This environment has passwordless `root` SSH access to six remote Linux nodes for offloading and parallelizing test, cross-compilation, benchmark, and soak workloads:
+- **Hosts**: `192.168.1.32`, `192.168.1.33`, `192.168.1.58`, `192.168.1.59`, `192.168.1.60`, `192.168.1.61`.
+- **Recommended Role Assignment**:
+  - `root@192.168.1.32` & `root@192.168.1.33`: Sharded `cargo test` (unit + headless integration) and `cargo clippy`.
+  - `root@192.168.1.58`: Cross-target verification (`wasm32-unknown-unknown`, `wasm-pack test`, `aarch64-linux-android`).
+  - `root@192.168.1.59`: Isolated `cargo bench --workspace` (`criterion`) runs (avoid co-scheduling heavy jobs on this node).
+  - `root@192.168.1.60` & `root@192.168.1.61`: Parallel accelerated soak suites (`cargo test --workspace --release -- --ignored soak_`).
+- **Remote Execution Rules for Agents**:
+  1. **Sync Cleanly**: Sync source to `/opt/hollow-city-ci` on each node using `rsync` (excluding `target/` and `.git/objects` if shallow-syncing) so each node reuses its own local Linux `target/` cache.
+  2. **Toolchain Parity**: Keep `rust-toolchain.toml` committed at the repo root so all six Linux nodes compile with the exact same Rust version and targets.
+  3. **No Orphaned Processes**: Always run remote commands with bounded timeouts or clean signal handling so failed soak/test jobs do not leave runaway processes on cluster nodes.
+  4. **Retrieve Artifacts**: Pull back `criterion` HTML/JSON summaries and soak-test memory/entity logs to the local workspace (or CI artifacts) before reporting results.
 
 ---
 
@@ -101,5 +128,5 @@ cargo check --target aarch64-linux-android -p hollow_app
 1. **Read First**: Check [SPEC.md](SPEC.md) before designing new systems or assets so class identities, HUD layout, and world rules stay consistent.
 2. **Small, Testable Increments**: Prefer vertical, runnable slices over massive unverified refactors.
 3. **Verify Assets In-Engine**: After generating or modifying a `.glb` via Blender MCP, confirm it loads without glTF warnings, has correct scale/orientation, and plays its expected animations.
-4. **Never Break Cross-Platform Builds**: Every PR/change touching shared crates must pass `cargo test` and `cargo check --target wasm32-unknown-unknown`.
+4. **Never Break Cross-Platform Builds or Tests**: Every PR/change touching shared crates must pass `cargo test --workspace` (unit + headless integration tests) and `cargo check --target wasm32-unknown-unknown`. Performance regressions in `criterion` benchmarks or entity/memory leaks in nightly `soak_` tests block milestone sign-off.
 5. **Update Docs**: When adding new crates, data schemas, or Blender MCP scripts, update `SPEC.md` or `AGENTS.md` to reflect reality.
