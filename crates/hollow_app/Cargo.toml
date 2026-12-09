@@ -1,0 +1,27 @@
+[package]
+name = "hollow_app"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[lib]
+name = "hollow_app"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "hollow_city"
+path = "src/main.rs"
+
+[dependencies]
+bevy = { workspace = true, default-features = true }
+hollow_core = { workspace = true }
+hollow_combat = { workspace = true }
+hollow_classes = { workspace = true }
+hollow_world = { workspace = true }
+hollow_destruction = { workspace = true }
+hollow_ai = { workspace = true }
+hollow_quests = { workspace = true }
+hollow_ui = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { workspace = true, default-features = true, features = ["webgpu"] }

@@ -1,0 +1,9 @@
+[package]
+name = "hollow_destruction"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["std"] }
+hollow_core = { workspace = true }
